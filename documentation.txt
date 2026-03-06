@@ -1,0 +1,45 @@
+1. Project Title:  Minishell
+
+2. Name:	   Nikhil Nataraj Malashetti
+
+3. Start date:     01/02/2026
+
+4. End date:       07/02/2026
+
+5. Description:    
+		   -> MiniShell is a Linux-based command-line interpreter developed in C that mimics basic functionalities of the UNIX shell.
+		   -> It supports execution of built-in and external commands, process creation using fork(), command execution using exec().
+		   -> Signal handling (Ctrl+C, Ctrl+Z), input/output redirection, and background process management.
+		   -> The project demonstrates core operating system concepts such as process control, system calls, and inter-process communication.
+
+6. Sample input and Output: 
+
+minishell$ls
+a.out           documentation.txt        execute_internal_commands.c  extract_external_commands.c  header.h  scan_input.c
+command_type.c  execute_external_cmds.c  external_commands.txt        get_command.c                main.c
+minishell$ls | grep .c | wc
+      9       9     169
+minishell$pwd
+/home/nikhil/Projects/Linux_internals/Minishell
+minishell$echo $$
+2816
+minishell$sleep 20
+^Z
+[1]+    Stopped         sleep 20
+minishell$sleep 30
+^Z
+[2]+    Stopped         sleep 30
+minishell$jobs
+[1]     Stopped         sleep 30        2863
+[2]     Stopped         sleep 20        2858
+minishell$fg
+sleep 30        2863
+^Z
+minishell$fg
+sleep 30        2863
+^C
+minishell$bg
+[1]+ &  sleep 20
+minishell$jobs
+INFO: No stopped jobs
+minishell$exit
